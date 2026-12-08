@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glyph Temperature</string>
+    <string name="toy_name">Temperature</string>
+    <string name="toy_summary">Current temperature at your location (meteo.lt). Long press to refresh, hold to see "feels like".</string>
+</resources>

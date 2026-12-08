@@ -1,0 +1,116 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.glyphtemp"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="33"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Glyph Matrix access -->
+12    <uses-permission android:name="com.nothing.ketchum.permission.ENABLE" />
+12-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:5:5-77
+12-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:5:22-74
+13    <!-- Weather + location -->
+14    <uses-permission android:name="android.permission.INTERNET" />
+14-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:7:5-67
+14-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:7:22-64
+15    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+15-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:8:5-81
+15-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:8:22-78
+16    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+16-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:9:5-85
+16-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:9:22-82
+17
+18    <application
+18-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:11:5-41:19
+19        android:allowBackup="true"
+19-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:14:9-35
+20        android:debuggable="true"
+21        android:extractNativeLibs="false"
+22        android:icon="@drawable/toy_preview"
+22-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:13:9-45
+23        android:label="@string/app_name"
+23-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:12:9-41
+24        android:testOnly="true" >
+25
+26        <!-- "test" works for local development; replace with the key Nothing issues before publishing -->
+27        <meta-data
+27-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:17:9-69
+28            android:name="NothingKey"
+28-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:17:20-45
+29            android:value="test" />
+29-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:17:46-66
+30
+31        <activity
+31-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:19:9-26:20
+32            android:name="com.example.glyphtemp.MainActivity"
+32-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:20:13-41
+33            android:exported="true" >
+33-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:21:13-36
+34            <intent-filter>
+34-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:22:13-25:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:23:17-69
+35-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:23:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:24:17-77
+37-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:24:27-74
+38            </intent-filter>
+39        </activity>
+40
+41        <service
+41-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:28:9-40:19
+42            android:name="com.example.glyphtemp.TemperatureToyService"
+42-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:29:13-50
+43            android:exported="true" >
+43-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:30:13-36
+44            <intent-filter>
+44-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:31:13-33:29
+45                <action android:name="com.nothing.glyph.TOY" />
+45-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:32:17-64
+45-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:32:25-61
+46            </intent-filter>
+47
+48            <meta-data
+48-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:34:13-104
+49                android:name="com.nothing.glyph.toy.name"
+49-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:34:24-65
+50                android:resource="@string/toy_name" />
+50-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:34:66-101
+51            <meta-data
+51-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:35:13-110
+52                android:name="com.nothing.glyph.toy.image"
+52-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:35:24-66
+53                android:resource="@drawable/toy_preview" />
+53-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:35:67-107
+54            <meta-data
+54-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:36:13-110
+55                android:name="com.nothing.glyph.toy.summary"
+55-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:36:24-68
+56                android:resource="@string/toy_summary" />
+56-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:36:69-107
+57            <meta-data
+57-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:37:13-127
+58                android:name="com.nothing.glyph.toy.introduction"
+58-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:37:24-73
+59                android:value="com.example.glyphtemp.MainActivity" />
+59-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:37:74-124
+60            <meta-data
+60-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:38:13-91
+61                android:name="com.nothing.glyph.toy.longpress"
+61-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:38:24-70
+62                android:value="1" />
+62-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:38:71-88
+63            <meta-data
+63-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:39:13-93
+64                android:name="com.nothing.glyph.toy.aod_support"
+64-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:39:24-72
+65                android:value="1" />
+65-->C:\Users\user\Downloads\GlyphTemp\GlyphTemp\app\src\main\AndroidManifest.xml:39:73-90
+66        </service>
+67    </application>
+68
+69</manifest>

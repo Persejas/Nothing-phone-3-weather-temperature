@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.glyphtemp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.glyphtemp'
+        minSdk 33          // Glyph Matrix SDK requires API 33+
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Official Nothing Glyph Matrix SDK
+    // https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit
+    implementation files('libs/glyph-matrix-sdk-2.0.aar')
+}
