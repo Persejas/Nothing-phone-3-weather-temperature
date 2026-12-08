@@ -1,0 +1,24 @@
+# Gradle / build output
+.gradle/
+build/
+app/build/
+.kotlin/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific (path to your Android SDK)
+local.properties
+
+# Nothing Glyph Matrix SDK: downloaded at build time, must not be redistributed
+app/libs/glyph-matrix-sdk-*.aar
+
+# Signing keys / OS junk
+*.jks
+*.keystore
+.DS_Store
+Thumbs.db

@@ -1,5 +1,43 @@
+import java.security.MessageDigest
+
 plugins {
     id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------
+// Nothing Glyph Matrix SDK
+// Its license does not allow redistribution, so it is not committed here.
+// It is downloaded once from Nothing's official GitHub repository (pinned to a
+// commit and checked by SHA-256) the first time the project is synced/built.
+// https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit
+// ---------------------------------------------------------------------------
+def glyphSdkCommit = '999b1143a6bff0dd79db11d21b92c15c56a346b1'
+def glyphSdkName   = 'glyph-matrix-sdk-2.0.aar'
+def glyphSdkSha256 = 'be00ee9cd7115f6b11984c6e31fe98e298fb726940d1555063610685ef3bbf29'
+def glyphSdkUrl    = "https://raw.githubusercontent.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/${glyphSdkCommit}/${glyphSdkName}"
+def glyphSdk       = file("libs/${glyphSdkName}")
+
+def sha256Of = { File f -> MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+
+if (!glyphSdk.exists() || sha256Of(glyphSdk) != glyphSdkSha256) {
+    glyphSdk.parentFile.mkdirs()
+    logger.lifecycle("Downloading Nothing Glyph Matrix SDK from ${glyphSdkUrl}")
+    def tmp = new File(glyphSdk.parentFile, "${glyphSdkName}.part")
+    try {
+        new URL(glyphSdkUrl).withInputStream { input -> tmp.withOutputStream { it << input } }
+    } catch (Exception e) {
+        tmp.delete()
+        throw new GradleException("Could not download the Glyph Matrix SDK (${e.message}). " +
+                "Download ${glyphSdkName} manually from " +
+                "https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit " +
+                "and put it in app/libs/.", e)
+    }
+    if (sha256Of(tmp) != glyphSdkSha256) {
+        tmp.delete()
+        throw new GradleException("Glyph Matrix SDK checksum mismatch, refusing to use it.")
+    }
+    glyphSdk.delete()
+    tmp.renameTo(glyphSdk)
 }
 
 android {
@@ -21,7 +59,5 @@ android {
 }
 
 dependencies {
-    // Official Nothing Glyph Matrix SDK
-    // https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit
-    implementation files('libs/glyph-matrix-sdk-2.0.aar')
+    implementation files("libs/${glyphSdkName}")
 }
